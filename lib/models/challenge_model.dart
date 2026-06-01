@@ -14,9 +14,17 @@ class ChallengeModel extends HiveObject {
   @HiveField(2)
   bool challengeCompleted;
 
-  ChallengeModel({
-    required this.currentDay,
-    required this.startDate,
-    this.challengeCompleted = false,
-  });
+    @HiveField(4)
+    bool failed;
+  @HiveField(3)
+   DateTime lastUpdated;
+
+    ChallengeModel({
+      required this.currentDay,
+      required this.startDate,
+      this.challengeCompleted = false,
+      this.failed = false,
+      DateTime? lastUpdated,
+    }) : lastUpdated = lastUpdated ?? DateTime.now() {
+  }
 }

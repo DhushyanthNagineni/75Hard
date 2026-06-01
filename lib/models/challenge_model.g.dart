@@ -20,19 +20,25 @@ class ChallengeModelAdapter extends TypeAdapter<ChallengeModel> {
       currentDay: fields[0] as int,
       startDate: fields[1] as DateTime,
       challengeCompleted: fields[2] as bool,
+      failed: fields[4] as bool,
+      lastUpdated: fields[3] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, ChallengeModel obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.currentDay)
       ..writeByte(1)
       ..write(obj.startDate)
       ..writeByte(2)
-      ..write(obj.challengeCompleted);
+      ..write(obj.challengeCompleted)
+      ..writeByte(4)
+      ..write(obj.failed)
+      ..writeByte(3)
+      ..write(obj.lastUpdated);
   }
 
   @override

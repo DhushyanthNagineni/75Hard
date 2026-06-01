@@ -13,7 +13,7 @@ class ChallengeStateNotifier
 
     loadChallenge();
   }
-
+  
   void loadChallenge() {
 
     if (challengeBox.isEmpty) {
@@ -21,6 +21,7 @@ class ChallengeStateNotifier
       final challenge = ChallengeModel(
         currentDay: 1,
         startDate: DateTime.now(),
+        failed: false,
       );
 
       challengeBox.add(challenge);
@@ -60,7 +61,65 @@ class ChallengeStateNotifier
 
     state = state;
   }
+  void failChallenge() {
+
+  if (state == null) return;
+
+  state!.failed = true;
+
+  state!.currentDay = 1;
+
+  state!.startDate =
+      DateTime.now();
+
+  state!.save();
+
+  state = null;
+  state = challengeBox.getAt(0);
 }
+
+Future<void> validateDay(
+    bool allTasksCompleted) async {
+
+  if (state == null) return;
+
+  final now = DateTime.now();
+
+  final last =
+      state!.lastUpdated;
+
+  final isNewDay =
+      now.day != last.day ||
+      now.month != last.month ||
+      now.year != last.year;
+
+  if (!isNewDay) return;
+
+  if (allTasksCompleted) {
+
+    state!.currentDay++;
+
+    state!.failed = false;
+
+  } else {
+
+    state!.failed = true;
+
+    state!.currentDay = 1;
+
+    state!.startDate =
+        DateTime.now();
+  }
+
+  state!.lastUpdated = now;
+
+  await state!.save();
+
+  state = null;
+  state = challengeBox.getAt(0);
+}
+}
+
 
 final challengeStateProvider =
     StateNotifierProvider<

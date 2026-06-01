@@ -41,6 +41,37 @@ class ChallengeNotifier extends StateNotifier<List<TaskModel>> {
 
     state = [...state];
   }
+
+  void setWaterTask(bool completed) {
+
+    final index = state.indexWhere(
+      (task) => task.title == "Drink Water",
+    );
+
+    if (index == -1) return;
+
+    state[index].completed = completed;
+
+    state[index].save();
+
+    state = [...state];
+  }
+
+
+  void setPhotoTask(bool completed) {
+
+  final index = state.indexWhere(
+    (task) => task.title == "Progress Photo",
+  );
+
+  if (index == -1) return;
+
+  state[index].completed = completed;
+
+  state[index].save();
+
+  state = [...state];
+}
 }
 
 final challengeProvider =
