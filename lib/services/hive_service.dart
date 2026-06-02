@@ -6,6 +6,7 @@ import '../models/water_model.dart';
 import '../models/photo_model.dart';
 import '../models/journal_model.dart';
 import '../models/settings_model.dart';
+import '../models/day_record_model.dart';
 
 class HiveService {
 
@@ -19,6 +20,7 @@ class HiveService {
     Hive.registerAdapter(PhotoModelAdapter());
     Hive.registerAdapter(JournalModelAdapter());
     Hive.registerAdapter(SettingsModelAdapter());
+    Hive.registerAdapter(DayRecordModelAdapter());
 
     await Hive.openBox<TaskModel>('tasksBox');
     await Hive.openBox<ChallengeModel>('challengeBox');
@@ -26,6 +28,6 @@ class HiveService {
     await Hive.openBox<PhotoModel>('photoBox');
     await Hive.openBox<JournalModel>('journalBox');
     await Hive.openBox<SettingsModel>('settingsBox');
-
+    await Hive.openBox<DayRecordModel>('dayRecordBox');
   }
 } 

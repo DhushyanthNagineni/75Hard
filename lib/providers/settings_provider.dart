@@ -14,64 +14,77 @@ class SettingsNotifier
       : super(null) {
     load();
   }
+
 void refresh() {
+
   state = null;
-  state = box.getAt(0);
+
+  Future.microtask(() {
+
+    state = box.getAt(0);
+
+  });
 }
-  Future<void> load() async {
+  
 
-    if (box.isEmpty) {
+Future<void> load() async {
 
-      final settings = SettingsModel(
-        workout1Reminder: "07:00 AM",
-        workout2Reminder: "06:00 PM",
-        waterReminderStart: "09:00 AM",
-        waterReminderInterval: 60,
-        waterGoal: 4000,
-      );
-      await NotificationService
-    .scheduleWaterNotifications(
-  startTime:
-      NotificationService.parseTime(
-    settings.waterReminderStart,
-  ),
 
-  intervalMinutes:
-      settings.waterReminderInterval,
-);
-      box.add(settings);
-      
-await NotificationService
-    .scheduleWaterNotifications(
-  startTime:
-      NotificationService.parseTime(
-    settings.waterReminderStart,
-  ),
 
-  intervalMinutes:
-      settings.waterReminderInterval,
-);
-await NotificationService
-    .scheduleDailyNotification(
-  id: 2,
-  title: "Workout 2 🔥",
-  body:
-      "Don't forget your second workout.",
-  time: NotificationService
-      .parseTime(
-          settings.workout2Reminder),
-);
-      state = settings;
+  if (box.isEmpty) {
 
-    } else {
 
-      state = null;
-      state = box.getAt(0);
-    }
+
+    final settings = SettingsModel(
+
+      workout1Reminder: "07:00 AM",
+
+      workout2Reminder: "06:00 PM",
+
+      waterReminderStart: "09:00 AM",
+
+      waterReminderInterval: 60,
+
+      waterGoal: 4000,
+
+    );
+
+
+
+    await box.add(settings);
+
+
+
+    state = settings;
+
+
+
+    print("SETTINGS CREATED");
+
+
+
+  } else {
+
+
+
+    state = box.getAt(0);
+
+
+
+    print(
+
+      "SETTINGS LOADED: ${state?.waterGoal}",
+
+    );
+
   }
 
+}
+
+ 
   Future<void> updateWorkout1(
-    String time) async {
+  String time,
+) async {
 
   if (state == null) return;
 
@@ -79,23 +92,32 @@ await NotificationService
 
   await state!.save();
 
-  await NotificationService
-      .cancelNotification(1);
+  try {
 
-  await NotificationService
-      .scheduleDailyNotification(
-    id: 1,
-    title: "Workout 1 💪",
-    body: "Time for your first workout.",
-    time: NotificationService
-        .parseTime(time),
-  );
+    await NotificationService
+        .cancelNotification(1);
+
+    await NotificationService
+        .scheduleDailyNotification(
+      id: 1,
+      title: "Workout 1 💪",
+      body: "Time for your first workout.",
+      time: NotificationService
+          .parseTime(time),
+    );
+
+  } catch (e) {
+
+    print(
+      "Workout1 Notification Error: $e",
+    );
+  }
 
   refresh();
 }
+Future<void> updateWorkout2(String time) async {
 
-  Future<void> updateWorkout2(
-    String time) async {
+  print("WORKOUT2 START");
 
   if (state == null) return;
 
@@ -103,22 +125,33 @@ await NotificationService
 
   await state!.save();
 
-  await NotificationService
-      .cancelNotification(2);
+  print("WORKOUT2 SAVED");
 
-  await NotificationService
-      .scheduleDailyNotification(
-    id: 2,
-    title: "Workout 2 🔥",
-    body: "Don't forget your second workout.",
-    time: NotificationService
-        .parseTime(time),
-  );
+  try {
+
+    await NotificationService.cancelNotification(2);
+
+    await NotificationService.scheduleDailyNotification(
+      id: 2,
+      title: "Workout 2 🔥",
+      body: "Don't forget your second workout.",
+      time: NotificationService.parseTime(time),
+    );
+
+    print("WORKOUT2 SCHEDULED");
+
+  } catch (e) {
+
+    print("WORKOUT2 ERROR: $e");
+  }
 
   refresh();
+
+  print("WORKOUT2 REFRESHED");
 }
- Future<void> updateWaterStart(
-    String time) async {
+Future<void> updateWaterStart(
+  String time,
+) async {
 
   if (state == null) return;
 
@@ -126,22 +159,32 @@ await NotificationService
 
   await state!.save();
 
-  await NotificationService
-      .scheduleWaterNotifications(
-    startTime:
-        NotificationService.parseTime(
-      state!.waterReminderStart,
-    ),
+  try {
 
-    intervalMinutes:
-        state!.waterReminderInterval,
-  );
+    await NotificationService
+        .scheduleWaterNotifications(
+      startTime:
+          NotificationService.parseTime(
+        state!.waterReminderStart,
+      ),
+
+      intervalMinutes:
+          state!.waterReminderInterval,
+    );
+
+  } catch (e) {
+
+    print(
+      "Water Start Notification Error: $e",
+    );
+  }
 
   refresh();
 }
 
-  Future<void> updateWaterInterval(
-    int minutes) async {
+Future<void> updateWaterInterval(
+  int minutes,
+) async {
 
   if (state == null) return;
 
@@ -150,30 +193,41 @@ await NotificationService
 
   await state!.save();
 
-  await NotificationService
-      .scheduleWaterNotifications(
-    startTime:
-        NotificationService.parseTime(
-      state!.waterReminderStart,
-    ),
+  try {
 
-    intervalMinutes:
-        state!.waterReminderInterval,
-  );
+    await NotificationService
+        .scheduleWaterNotifications(
+      startTime:
+          NotificationService.parseTime(
+        state!.waterReminderStart,
+      ),
+
+      intervalMinutes:
+          state!.waterReminderInterval,
+    );
+
+  } catch (e) {
+
+    print(
+      "Water Interval Notification Error: $e",
+    );
+  }
 
   refresh();
 }
-  Future<void> updateWaterGoal(
-      int goal) async {
-    if (state == null) return;
 
-    state!.waterGoal = goal;
+Future<void> updateWaterGoal(
+  int goal,
+) async {
 
-    await state!.save();
+  if (state == null) return;
 
-    state = null;
-    state = box.getAt(0);
-  }
+  state!.waterGoal = goal;
+
+  await state!.save();
+
+  refresh();
+}
 }
 
 final settingsProvider =

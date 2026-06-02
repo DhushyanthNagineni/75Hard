@@ -12,6 +12,10 @@ class SettingsScreen extends ConsumerWidget {
 
     final settings =
         ref.watch(settingsProvider);
+   print(
+  "WORKOUT2 = ${settings?.workout2Reminder}",
+
+);
 
     return Scaffold(
       appBar: AppBar(

@@ -1,351 +1,309 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-// import '../../providers/challenge_provider.dart';
-// import '../../providers/challenge_state_provider.dart';
-// import '../../providers/water_provider.dart';
-// import '../../providers/photo_provider.dart';
-
-// class HomeScreen extends ConsumerWidget {
-//   const HomeScreen({super.key});
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final tasks = ref.watch(challengeProvider);
-//     final challengeState = ref.watch(challengeStateProvider);
-//     final water = ref.watch(waterProvider);
-
-//     final completedCount =
-//         tasks.where((task) => task.completed).length;
-
-//     final progress =
-//         tasks.isEmpty ? 0.0 : completedCount / tasks.length;
-
-//     final waterProgress = water == null
-//         ? 0.0
-//         : water.currentMl / water.goalMl;
-      
-//     final photos = ref.watch(photoProvider);
-
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: const Text("75 HARD"),
-//       ),
-//       body: SingleChildScrollView(
-//         padding: const EdgeInsets.all(20),
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-
-//             const SizedBox(height: 10),
-
-//             Text(
-//               "DAY ${challengeState?.currentDay ?? 1} / 75",
-//               style: const TextStyle(
-//                 fontSize: 32,
-//                 fontWeight: FontWeight.bold,
-//               ),
-//             ),
-
-//             const SizedBox(height: 8),
-
-//             Text(
-//               "${(progress * 100).toInt()}% Complete",
-//               style: const TextStyle(
-//                 fontSize: 16,
-//               ),
-//             ),
-
-//             const SizedBox(height: 8),
-
-//             Text(
-//               "$completedCount / ${tasks.length} Tasks Completed",
-//               style: const TextStyle(
-//                 fontSize: 18,
-//               ),
-//             ),
-
-//             const SizedBox(height: 15),
-
-//             LinearProgressIndicator(
-//               value: progress,
-//               minHeight: 12,
-//               borderRadius: BorderRadius.circular(12),
-//             ),
-
-//             const SizedBox(height: 25),
-
-//             Card(
-//               child: Padding(
-//                 padding: const EdgeInsets.all(16),
-//                 child: Column(
-//                   children: [
-
-//                     const Text(
-//                       "Water Intake",
-//                       style: TextStyle(
-//                         fontSize: 20,
-//                         fontWeight: FontWeight.bold,
-//                       ),
-//                     ),
-
-//                     const SizedBox(height: 10),
-
-//                     Text(
-//                       "${water?.currentMl ?? 0} ml / ${water?.goalMl ?? 4000} ml",
-//                     ),
-
-//                     const SizedBox(height: 10),
-
-//                     LinearProgressIndicator(
-//                       value: waterProgress,
-//                       minHeight: 10,
-//                       borderRadius: BorderRadius.circular(10),
-//                     ),
-
-//                     const SizedBox(height: 15),
-
-//                     Row(
-//                       mainAxisAlignment:
-//                           MainAxisAlignment.spaceEvenly,
-//                       children: [
-
-//                         ElevatedButton(
-//                           onPressed: () {
-//                             ref
-//                                 .read(waterProvider.notifier)
-//                                 .addWater(250);
-//                           },
-//                           child: const Text("+250ml"),
-//                         ),
-
-//                         ElevatedButton(
-//                           onPressed: () {
-//                             ref
-//                                 .read(waterProvider.notifier)
-//                                 .addWater(500);
-//                           },
-//                           child: const Text("+500ml"),
-//                         ),
-//                       ],
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//             ),
-
-//             const SizedBox(height: 25),
-//             Card(
-//   child: Padding(
-//     padding: const EdgeInsets.all(16),
-//     child: Column(
-//       children: [
-
-//         const Text(
-//           "Progress Photo",
-//           style: TextStyle(
-//             fontSize: 20,
-//             fontWeight: FontWeight.bold,
-//           ),
-//         ),
-
-//         const SizedBox(height: 10),
-
-//         if (photos.isNotEmpty)
-//           Image.network(
-//             photos.last.imagePath,
-//             height: 200,
-//             fit: BoxFit.cover,
-//           ),
-
-//         const SizedBox(height: 10),
-
-//         ElevatedButton.icon(
-//           onPressed: () {
-//             ref
-//                 .read(photoProvider.notifier)
-//                 .capturePhoto();
-//           },
-//           icon: const Icon(Icons.camera_alt),
-//           label: const Text("Take Photo"),
-//         ),
-//       ],
-//     ),
-//   ),
-// ),
-//             const SizedBox(height: 25),
-
-//             const Text(
-//               "Today's Tasks",
-//               style: TextStyle(
-//                 fontSize: 22,
-//                 fontWeight: FontWeight.bold,
-//               ),
-//             ),
-
-//             const SizedBox(height: 10),
-
-//             ListView.builder(
-//               shrinkWrap: true,
-//               physics:
-//                   const NeverScrollableScrollPhysics(),
-//               itemCount: tasks.length,
-//               itemBuilder: (context, index) {
-
-//                 final task = tasks[index];
-
-//                 return Card(
-//                   margin: const EdgeInsets.only(
-//                     bottom: 15,
-//                   ),
-//                   child: ListTile(
-//                     onTap: () {
-//                       ref
-//                           .read(
-//                               challengeProvider.notifier)
-//                           .toggleTask(index);
-//                     },
-
-//                     leading: Icon(
-//                       task.completed
-//                           ? Icons.check_circle
-//                           : Icons.circle_outlined,
-//                       color: task.completed
-//                           ? Colors.green
-//                           : Colors.grey,
-//                     ),
-
-//                     title: Text(task.title),
-
-//                     trailing: const Icon(
-//                       Icons.arrow_forward_ios_rounded,
-//                     ),
-//                   ),
-//                 );
-              
-//               },
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:hard75/providers/day_record_provider.dart';
+import 'package:hard75/services/notification_service.dart';
 import '../../providers/challenge_provider.dart';
 import '../../providers/challenge_state_provider.dart';
-import '../../providers/water_provider.dart';
 import '../../providers/photo_provider.dart';
 import '../../providers/settings_provider.dart';
+import '../../providers/water_provider.dart';
 
-import '../../widgets/progress_header.dart';
-import '../../widgets/water_card.dart';
 import '../../widgets/photo_card.dart';
+import '../../widgets/progress_header.dart';
 import '../../widgets/task_card.dart';
 
-class HomeScreen extends ConsumerWidget {
+import '../../widgets/water_card.dart';
+
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() =>
+      _HomeScreenState();
+}
 
-    final tasks = ref.watch(challengeProvider);
+class _HomeScreenState
+    extends ConsumerState<HomeScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() {
+      checkDailyReset();
+    });
+  }
+
+  Future<void> checkDailyReset() async {
+
+    final tasks =
+        ref.read(challengeProvider);
+
+    final allTasksCompleted =
+        tasks.every(
+      (task) => task.completed,
+    );
+    final yesterday =
+    DateTime.now().subtract(
+      const Duration(days: 1),
+    );
+
+final recordNotifier =
+    ref.read(
+      dayRecordProvider.notifier,
+    );
+
+final records =
+    ref.read(dayRecordProvider);
+
+final alreadyExists =
+    records.any((record) {
+
+  return record.date.year ==
+          yesterday.year &&
+      record.date.month ==
+          yesterday.month &&
+      record.date.day ==
+          yesterday.day;
+});
+
+if (!alreadyExists) {
+
+  await recordNotifier.addRecord(
+    date: yesterday,
+
+    completed:
+        allTasksCompleted,
+
+    failed:
+        !allTasksCompleted,
+  );
+}
+    final resetNeeded =
+        await ref
+            .read(
+              challengeStateProvider.notifier,
+            )
+            .validateDay(
+              allTasksCompleted,
+            );
+
+    if (!resetNeeded) return;
+
+    ref
+        .read(
+          challengeProvider.notifier,
+        )
+        .resetTasks();
+
+    ref
+        .read(
+          waterProvider.notifier,
+        )
+        .reset();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    final tasks =
+        ref.watch(challengeProvider);
+
     final challengeState =
-        ref.watch(challengeStateProvider);
+        ref.watch(
+          challengeStateProvider,
+        );
 
-    final water = ref.watch(waterProvider);
+    final water =
+        ref.watch(waterProvider);
 
-    final photos = ref.watch(photoProvider);
+    final photos =
+        ref.watch(photoProvider);
+
+    final settings =
+        ref.watch(settingsProvider);
+
+    if (challengeState?.failed ==
+        true) {
+
+      return Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment:
+                MainAxisAlignment.center,
+            children: [
+
+              const Icon(
+                Icons.close,
+                size: 100,
+                color: Colors.red,
+              ),
+
+              const SizedBox(
+                height: 20,
+              ),
+
+              const Text(
+                "Challenge Failed",
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight:
+                      FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(
+                height: 15,
+              ),
+              
+
+              ElevatedButton(
+                onPressed: () {
+
+                  ref
+                      .read(
+                        challengeStateProvider
+                            .notifier,
+                      )
+                      .resetChallenge();
+                },
+
+                child: const Text(
+                  "Restart Challenge",
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     final completedCount =
-        tasks.where((task) => task.completed).length;
+        tasks
+            .where(
+              (task) =>
+                  task.completed,
+            )
+            .length;
 
     final progress =
-        tasks.isEmpty ? 0.0 : completedCount / tasks.length;
-    final settings =
-    ref.watch(settingsProvider);
+        tasks.isEmpty
+            ? 0.0
+            : completedCount /
+                tasks.length;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("75 HARD"),
+        title: const Text(
+          "75 HARD",
+        ),
       ),
 
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding:
+            const EdgeInsets.all(20),
 
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment:
+              CrossAxisAlignment.start,
 
           children: [
 
             ProgressHeader(
               currentDay:
-                  challengeState?.currentDay ?? 1,
+                  challengeState
+                          ?.currentDay ??
+                      1,
 
-              completedTasks: completedCount,
+              completedTasks:
+                  completedCount,
 
-              totalTasks: tasks.length,
+              totalTasks:
+                  tasks.length,
 
-              progress: progress,
+              progress:
+                  progress,
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(
+              height: 20,
+            ),
 
             WaterCard(
               currentMl:
-                  water?.currentMl ?? 0,
+                  water?.currentMl ??
+                      0,
 
               goalMl:
-                  settings?.waterGoal ?? 4000,
+                  settings
+                          ?.waterGoal ??
+                      4000,
 
               add250: () {
+
                 ref
                     .read(
-                      waterProvider.notifier,
+                      waterProvider
+                          .notifier,
                     )
-                    .addWater(250);
+                    .addWater(
+                      250,
+                    );
               },
 
               add500: () {
+
                 ref
                     .read(
-                      waterProvider.notifier,
+                      waterProvider
+                          .notifier,
                     )
-                    .addWater(500);
+                    .addWater(
+                      500,
+                    );
               },
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(
+              height: 20,
+            ),
 
             PhotoCard(
-              imagePath: photos.isEmpty
-                  ? null
-                  : photos.last.imagePath,
+              imagePath:
+                  photos.isEmpty
+                      ? null
+                      : photos
+                          .last
+                          .imagePath,
 
               onTap: () {
+
                 ref
                     .read(
-                      photoProvider.notifier,
+                      photoProvider
+                          .notifier,
                     )
                     .capturePhoto();
               },
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(
+              height: 25,
+            ),
 
             const Text(
               "Today's Tasks",
               style: TextStyle(
                 fontSize: 22,
-                fontWeight: FontWeight.bold,
+                fontWeight:
+                    FontWeight.bold,
               ),
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(
+              height: 12,
+            ),
 
             ListView.builder(
               shrinkWrap: true,
@@ -353,30 +311,48 @@ class HomeScreen extends ConsumerWidget {
               physics:
                   const NeverScrollableScrollPhysics(),
 
-              itemCount: tasks.length,
+              itemCount:
+                  tasks.length,
 
-              itemBuilder: (context, index) {
+              itemBuilder:
+                  (context, index) {
 
-                final task = tasks[index];
+                final task =
+                    tasks[index];
 
                 return TaskCard(
-                  title: task.title,
+                  title:
+                      task.title,
 
-                  completed: task.completed,
+                  completed:
+                      task.completed,
 
                   onTap: () {
 
                     ref
                         .read(
-                          challengeProvider.notifier,
+                          challengeProvider
+                              .notifier,
                         )
-                        .toggleTask(index);
+                        .toggleTask(
+                          index,
+                        );
                   },
                 );
               },
             ),
-
-            const SizedBox(height: 20),
+ElevatedButton(
+  onPressed: () async {
+    await NotificationService.showNotification(
+      title: "Test Notification",
+      body: "Notifications are working!",
+    );
+  },
+  child: const Text("Test Notification"),
+),
+            const SizedBox(
+              height: 20,
+            ),
           ],
         ),
       ),

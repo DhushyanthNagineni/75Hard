@@ -26,7 +26,6 @@ class WaterNotifier
 
 
   void load() {
-
     if (box.isEmpty) {
 
       final water = WaterModel(
@@ -83,15 +82,17 @@ class WaterNotifier
 }
   void reset() {
 
-    if (state == null) return;
+  if (state == null) return;
 
-    state!.currentMl = 0;
+  final water = state!;
 
-    state!.save();
+  water.currentMl = 0;
 
-    state = null;
-    state = box.getAt(0);
-  }
+  water.save();
+
+  state = null;
+  state = water;
+}
 }
 
 final waterProvider =

@@ -56,7 +56,17 @@ class ChallengeNotifier extends StateNotifier<List<TaskModel>> {
 
     state = [...state];
   }
+  void resetTasks() {
 
+  for (final task in state) {
+
+    task.completed = false;
+
+    task.save();
+  }
+
+  state = [...state];
+}
 
   void setPhotoTask(bool completed) {
 

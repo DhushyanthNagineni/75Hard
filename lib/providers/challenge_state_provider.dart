@@ -46,7 +46,8 @@ class ChallengeStateNotifier
 
     state!.save();
 
-    state = state;
+    state = null;
+    state = challengeBox.getAt(0);
   }
 
   void resetChallenge() {
@@ -59,7 +60,8 @@ class ChallengeStateNotifier
 
     state!.save();
 
-    state = state;
+    state = null;
+    state = challengeBox.getAt(0);
   }
   void failChallenge() {
 
@@ -78,28 +80,34 @@ class ChallengeStateNotifier
   state = challengeBox.getAt(0);
 }
 
-Future<void> validateDay(
+
+Future<bool> validateDay(
     bool allTasksCompleted) async {
 
-  if (state == null) return;
+  if (state == null) return false;
 
   final now = DateTime.now();
 
-  final last =
-      state!.lastUpdated;
+  final last = state!.lastUpdated;
 
   final isNewDay =
       now.day != last.day ||
       now.month != last.month ||
       now.year != last.year;
 
-  if (!isNewDay) return;
+  if (!isNewDay) {
+    return false;
+  }
 
   if (allTasksCompleted) {
 
     state!.currentDay++;
 
     state!.failed = false;
+
+    if (state!.currentDay >= 75) {
+      state!.challengeCompleted = true;
+    }
 
   } else {
 
@@ -109,6 +117,8 @@ Future<void> validateDay(
 
     state!.startDate =
         DateTime.now();
+
+    state!.challengeCompleted = false;
   }
 
   state!.lastUpdated = now;
@@ -117,6 +127,21 @@ Future<void> validateDay(
 
   state = null;
   state = challengeBox.getAt(0);
+
+  return true;
+}
+
+Future<bool> isNewDay() async {
+
+  if (state == null) return false;
+
+  final now = DateTime.now();
+
+  final last = state!.lastUpdated;
+
+  return now.day != last.day ||
+      now.month != last.month ||
+      now.year != last.year;
 }
 }
 

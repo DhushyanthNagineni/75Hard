@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 
 class PhotoCard extends StatelessWidget {
@@ -49,13 +50,13 @@ class PhotoCard extends StatelessWidget {
                 borderRadius:
                     BorderRadius.circular(16),
 
-                child: Image.network(
-                  imagePath!,
-                  width: double.infinity,
-                  height: 220,
-                  fit: BoxFit.cover,
-                ),
-              )
+                child: Image.file(
+                      File(imagePath!),
+                      width: double.infinity,
+                      height: 220,
+                      fit: BoxFit.cover,
+                    )
+                                  )
 
             else
 
