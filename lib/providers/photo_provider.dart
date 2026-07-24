@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
@@ -21,6 +19,11 @@ class PhotoNotifier extends StateNotifier<List<PhotoModel>> {
 
   void loadPhotos() {
     state = photoBox.values.toList();
+  }
+
+  void resetPhotos() {
+    photoBox.clear();
+    state = [];
   }
 
   Future<void> capturePhoto() async {

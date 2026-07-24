@@ -102,6 +102,12 @@ if (!alreadyExists) {
           waterProvider.notifier,
         )
         .reset();
+
+    ref
+        .read(
+          photoProvider.notifier,
+        )
+        .resetPhotos();
   }
 
   @override
